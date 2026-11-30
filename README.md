@@ -10,7 +10,7 @@ An interactive **OpenGL flight management system** built with **C++** and **Free
 
 ## 🌟 Features at a Glance
 
-- 🛫 **Animated airport scene**: terminal, control tower with a rotating beacon, moon, drifting clouds, birds and a plane that taxis, takes off and lands
+- 🎬 **Animated airport scene**: terminal, control tower with a rotating beacon, moon, drifting clouds, birds and a plane that taxis, takes off and lands
 - 📊 **Management dashboard** with 12 modules and a side menu
 - 🧑‍✈️ **5 flights, 560 passengers** with full details, pagination and selection
 - 🔍 **Step-by-step algorithm visualizations**: binary search, bubble sort, hashing with linear probing
@@ -43,36 +43,90 @@ The same actions are available as on-screen buttons: **Open Management Dashboard
 
 ## 🎬 Animations
 
-All animation is drawn frame by frame with OpenGL primitives (polygons, lines, circles) and driven by a GLUT timer / idle callback, so the scene keeps moving while the user interacts with it.
+AeroDesk is not a static UI. The airport scene and the algorithm visualizers are animated frame by frame using OpenGL primitives (`GL_POLYGON`, `GL_QUADS`, `GL_LINES`, `GL_TRIANGLE_FAN` for circles). A GLUT timer callback updates the positions and redraws the screen around 60 times per second.
 
-### Airport Scene
+### ⏱️ Animation Loop
 
-| Element | Animation |
+```cpp
+void update(int value) {
+    if (!paused) {
+        updatePlane();      // move aircraft according to its state
+        updateClouds();     // drift clouds, wrap at screen edge
+        updateBirds();      // move birds + flap wings
+        beaconAngle += 3;   // rotate tower beacon
+    }
+    glutPostRedisplay();             // ask GLUT to redraw
+    glutTimerFunc(16, update, 0);    // ~60 FPS
+}
+```
+
+- **Double buffering** (`GLUT_DOUBLE` + `glutSwapBuffers()`) draws each frame off-screen first, so there is no flicker
+- `glPushMatrix()` / `glPopMatrix()` keep each object's transformation separate
+
+### ✈️ Aircraft Animation (Flight States)
+
+The aircraft moves through these states, and the **STATUS** label in the top bar changes with it:
+
+```
+ READY ──SPACE──► TAXI ──► TAKEOFF ──► CLIMB ──► CRUISE
+   ▲                                                │
+   │                                                L
+   R (Reset)                                        ▼
+   └──────────── LANDED ◄── TOUCHDOWN ◄── DESCEND ◄─┘
+
+ W → WAITING (holds position, flight added to queue)
+ P → PAUSED  (all motion freezes, P again resumes)
+```
+
+| Phase | What happens on screen |
 |---|---|
-| ✈️ **Aircraft** | Taxis along the runway, accelerates and climbs on **Takeoff**, descends and touches down on **Land**, holds position on **Wait**, freezes on **Pause** and returns to the start on **Reset** |
-| 🏷️ **Flight label** | The flight ID (e.g. AI101) follows the aircraft as it moves |
-| 📈 **Live HUD** | Speed and altitude in the status bar update every frame as the plane moves; `↑ / ↓` change the speed in real time |
-| ☁️ **Clouds** | Drift slowly across the sky and wrap around when they leave the screen |
-| 🐦 **Birds** | Fly across the sky with flapping wing strokes |
-| 🌕 **Moon** | Glowing halo drawn with layered translucent circles |
-| 🗼 **Control tower beacon** | Red light on top of the tower with a rotating sweep |
-| ✨ **Stars & sky** | Twinkling stars over a layered dusk gradient sky |
-| 🛬 **Runway** | Dashed centre-line markings and a checkered apron in front of the terminal |
-| 🔁 **Flight switch** | `N / B` swaps the aircraft on the runway and reloads its data |
+| **Ready** | Plane parked at the left end of the runway, speed 0 km/h, altitude 0 m |
+| **Taxi / Takeoff roll** | Plane moves right along the runway, speed increases every frame |
+| **Climb** | Nose pitches up (rotation), plane rises diagonally, altitude increases in the HUD |
+| **Cruise** | Plane flies level across the sky at the set speed |
+| **Descend / Land** | Nose pitches down, plane glides back, touches the runway and slows to a stop |
+| **Wait** | Plane holds position, flight goes into the waiting queue |
+| **Reset** | Plane, speed and altitude return to the start position |
+| **Next / Prev** | Aircraft is replaced with the next/previous flight and its data loads into the HUD |
 
-### Transformations Used
-- **Translation**: aircraft movement, clouds, birds
-- **Rotation**: takeoff/landing pitch of the aircraft, tower beacon sweep
-- **Scaling**: size changes for depth while climbing
-- **Double buffering** (`GLUT_DOUBLE` + `glutSwapBuffers()`) for smooth, flicker-free frames
+Extra details:
+- The **flight label** (e.g. `AI101`) moves with the plane
+- `↑ / ↓` change the speed live, so the plane visibly moves faster or slower
+- The **HUD** (Speed, Altitude, Fuel) updates every frame
 
-### Dashboard Animations
-- **Binary Search**: `lo`, `hi` and `mid` markers move over the 100-passenger bar on every STEP, or automatically in AUTO mode; the active search range is highlighted and shrinks each step
-- **Bubble Sort**: bars swap positions pass by pass, with **yellow** for the pair being compared, **red** for a swap, and **green** once sorted
-- **Hash Table**: probe path highlighted slot by slot in amber (`#1`, `#2`, `#3`…), with colours for Empty, Occupied and Deleted (tombstone)
-- **Waiting Queue**: slots fill and empty as flights are added and depart, with moving FRONT and REAR markers
-- **Control Word**: the active control flags light up for each operation
-- **Menu**: buttons highlight on hover and selection
+### 🌆 Background Scene Animations
+
+| Element | Animation | Transformation |
+|---|---|---|
+| ☁️ Clouds | Drift slowly across the sky, re-enter from the other side | Translation |
+| 🐦 Birds | Fly across the sky with flapping V-shaped wings | Translation + wing angle change |
+| 🗼 Tower beacon | Red light on the control tower with a rotating sweep | Rotation |
+| 🌕 Moon | Glowing halo from layered semi-transparent circles | Alpha blending |
+| ✨ Stars | Small points in the dusk sky | Point rendering |
+| 🌇 Sky | Layered dusk gradient bands from purple to orange | Colour interpolation |
+| 🛬 Runway | Dashed centre line + checkered apron in front of the terminal | Static |
+
+### 🖥️ Dashboard Animations
+
+| Module | Animation |
+|---|---|
+| **Binary Search** | 100 bars, one per passenger. On every STEP (or automatically in AUTO mode) the `lo`, `hi` and `mid` arrows move, bars outside the search range dim, and each step is added to the Step Log |
+| **Bubble Sort** | Flight bars compare and swap pass by pass. **Yellow** = being compared, **red** = just swapped, **green** = sorted |
+| **Hash Table** | Probe path lights up slot by slot with amber borders (`#1 → #2 → #3`). Slots are colour-coded: grey = Empty, green = Occupied, red = Deleted (tombstone) |
+| **Waiting Queue** | Slots fill on ADD and empty on DEPART, with the FRONT and REAR labels moving to new slots |
+| **Control Word** | The active control flags (e.g. Hold Position, Queue Op) light up yellow for each operation |
+| **Polymorphism** | Bar chart of `calculateFuel()` values; the selected flight row and bar are highlighted |
+| **Menu** | The active page's button is highlighted in a lighter shade |
+
+### 🎨 Graphics Concepts Used
+
+- **2D transformations:** translation, rotation, scaling
+- **Primitives:** points, lines, polygons, triangle fans (circles)
+- **Alpha blending** (`glEnable(GL_BLEND)`) for the moon glow
+- **Timer-based animation** with `glutTimerFunc()`
+- **Event handling:** `glutKeyboardFunc`, `glutSpecialFunc` (arrow keys), `glutMouseFunc` (buttons)
+- **Multiple windows:** Main Dashboard and Management Dashboard
+- **Clipping** (dedicated module)
 
 ---
 
@@ -216,12 +270,6 @@ Aerodesk_Project/
 
 **Your Name**
 GitHub: [@your-username](https://github.com/your-username)
-
----
-
-## 📄 License
-
-This project is for educational purposes. Add a license (e.g. MIT) if you plan to share it publicly.
 
 ---
 
