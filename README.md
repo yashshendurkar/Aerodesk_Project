@@ -1,6 +1,5 @@
 <div align="center">
 
-
 # ✈️ AeroDesk
 
 ### Flight Management Dashboard · OpenGL + C++
@@ -9,10 +8,10 @@
 
 <br>
 
-![C++](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![OpenGL](https://img.shields.io/badge/OpenGL-FreeGLUT-5586A4?style=for-the-badge&logo=opengl&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-2E3B4E?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Educational-orange?style=for-the-badge)
+[![C++](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
+[![OpenGL](https://img.shields.io/badge/OpenGL-FreeGLUT-5586A4?style=for-the-badge&logo=opengl&logoColor=white)](https://freeglut.sourceforge.net/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-2E3B4E?style=for-the-badge)](#️-build--run)
+[![License](https://img.shields.io/badge/License-Educational-orange?style=for-the-badge)](#-license)
 
 <br>
 
@@ -494,9 +493,15 @@ GitHub: [@your-username](https://github.com/your-username)
 
 ---
 
+## 📄 License
+
+This project is made for **educational purposes**. Add a `LICENSE` file (e.g. MIT) if you want others to reuse the code.
+
+---
+
 <div align="center">
 
-📄 This project is for educational purposes.
+✈️ **AeroDesk** · Built with C++ & OpenGL
 
 ⭐ **If you like this project, give it a star!** ⭐
 
