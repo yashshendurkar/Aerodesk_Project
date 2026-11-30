@@ -8,30 +8,6 @@ An interactive **OpenGL flight management system** built with **C++** and **Free
 
 ---
 
-## 📸 Screenshots
-
-| Main Dashboard | Management Home |
-|---|---|
-| ![Main Dashboard](screenshots/main_dashboard.png) | ![Home](screenshots/home.png) |
-
-| Flight List | Passenger List |
-|---|---|
-| ![Flight List](screenshots/flight_list.png) | ![Passenger List](screenshots/passenger_list.png) |
-
-| Binary Search | Bubble Sort |
-|---|---|
-| ![Binary Search](screenshots/binary_search.png) | ![Bubble Sort](screenshots/bubble_sort.png) |
-
-| Hash Table | Waiting Queue |
-|---|---|
-| ![Hash Table](screenshots/hash_table.png) | ![Waiting Queue](screenshots/waiting_queue.png) |
-
-| OOP Concepts | STL Containers |
-|---|---|
-| ![OOP](screenshots/oop_concepts.png) | ![STL](screenshots/stl_containers.png) |
-
----
-
 ## 🌟 Features at a Glance
 
 - 🛫 **Animated airport scene**: terminal, control tower with a rotating beacon, moon, drifting clouds, birds and a plane that taxis, takes off and lands
@@ -62,6 +38,41 @@ The opening window shows the airport with the current flight on the runway. A st
 | `N / B` | Next / previous flight | `ESC` | Exit |
 
 The same actions are available as on-screen buttons: **Open Management Dashboard, Takeoff, Land, Pause, Wait, Reset, Prev, Next**.
+
+---
+
+## 🎬 Animations
+
+All animation is drawn frame by frame with OpenGL primitives (polygons, lines, circles) and driven by a GLUT timer / idle callback, so the scene keeps moving while the user interacts with it.
+
+### Airport Scene
+
+| Element | Animation |
+|---|---|
+| ✈️ **Aircraft** | Taxis along the runway, accelerates and climbs on **Takeoff**, descends and touches down on **Land**, holds position on **Wait**, freezes on **Pause** and returns to the start on **Reset** |
+| 🏷️ **Flight label** | The flight ID (e.g. AI101) follows the aircraft as it moves |
+| 📈 **Live HUD** | Speed and altitude in the status bar update every frame as the plane moves; `↑ / ↓` change the speed in real time |
+| ☁️ **Clouds** | Drift slowly across the sky and wrap around when they leave the screen |
+| 🐦 **Birds** | Fly across the sky with flapping wing strokes |
+| 🌕 **Moon** | Glowing halo drawn with layered translucent circles |
+| 🗼 **Control tower beacon** | Red light on top of the tower with a rotating sweep |
+| ✨ **Stars & sky** | Twinkling stars over a layered dusk gradient sky |
+| 🛬 **Runway** | Dashed centre-line markings and a checkered apron in front of the terminal |
+| 🔁 **Flight switch** | `N / B` swaps the aircraft on the runway and reloads its data |
+
+### Transformations Used
+- **Translation**: aircraft movement, clouds, birds
+- **Rotation**: takeoff/landing pitch of the aircraft, tower beacon sweep
+- **Scaling**: size changes for depth while climbing
+- **Double buffering** (`GLUT_DOUBLE` + `glutSwapBuffers()`) for smooth, flicker-free frames
+
+### Dashboard Animations
+- **Binary Search**: `lo`, `hi` and `mid` markers move over the 100-passenger bar on every STEP, or automatically in AUTO mode; the active search range is highlighted and shrinks each step
+- **Bubble Sort**: bars swap positions pass by pass, with **yellow** for the pair being compared, **red** for a swap, and **green** once sorted
+- **Hash Table**: probe path highlighted slot by slot in amber (`#1`, `#2`, `#3`…), with colours for Empty, Occupied and Deleted (tombstone)
+- **Waiting Queue**: slots fill and empty as flights are added and depart, with moving FRONT and REAR markers
+- **Control Word**: the active control flags light up for each operation
+- **Menu**: buttons highlight on hover and selection
 
 ---
 
@@ -196,7 +207,6 @@ Create a new project, add the source files, and link `freeglut`, `opengl32` and 
 ```
 Aerodesk_Project/
 ├── src/            # C++ source files
-├── screenshots/    # Images used in this README
 └── README.md
 ```
 
@@ -206,6 +216,12 @@ Aerodesk_Project/
 
 **Your Name**
 GitHub: [@your-username](https://github.com/your-username)
+
+---
+
+## 📄 License
+
+This project is for educational purposes. Add a license (e.g. MIT) if you plan to share it publicly.
 
 ---
 
