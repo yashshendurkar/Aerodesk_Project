@@ -23,17 +23,23 @@
 
 ## 📑 Table of Contents
 
-- [About](#-about)
-- [Features](#-features)
-- [Main Dashboard](#️-main-dashboard-airport-simulation)
-- [Animations](#-animations)
-- [Management Dashboard Modules](#-management-dashboard-modules)
-- [OOP Design](#-oop-design)
-- [Tech Stack](#️-tech-stack)
-- [Build & Run](#️-build--run)
-- [Quick Start](#-quick-start)
-- [Project Structure](#-project-structure)
-- [Author](#-author)
+<div align="center">
+
+<a href="#-about"><img src="https://img.shields.io/badge/About-1565C0?style=for-the-badge&logo=readme&logoColor=white" alt="About"></a>
+<a href="#-features"><img src="https://img.shields.io/badge/Features-1565C0?style=for-the-badge&logo=starship&logoColor=white" alt="Features"></a>
+<a href="#️-main-dashboard-airport-simulation"><img src="https://img.shields.io/badge/Main%20Dashboard-1565C0?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Main Dashboard"></a>
+<a href="#-animations"><img src="https://img.shields.io/badge/Animations-5C7A2B?style=for-the-badge&logo=opengl&logoColor=white" alt="Animations"></a>
+<br>
+<a href="#-management-dashboard-modules"><img src="https://img.shields.io/badge/Modules-1565C0?style=for-the-badge&logo=databricks&logoColor=white" alt="Modules"></a>
+<a href="#-oop-design"><img src="https://img.shields.io/badge/OOP%20Design-8A5A2B?style=for-the-badge&logo=cplusplus&logoColor=white" alt="OOP Design"></a>
+<a href="#️-tech-stack"><img src="https://img.shields.io/badge/Tech%20Stack-1A8580?style=for-the-badge&logo=stackshare&logoColor=white" alt="Tech Stack"></a>
+<a href="#️-build--run"><img src="https://img.shields.io/badge/Build%20%26%20Run-8A3A8F?style=for-the-badge&logo=gnubash&logoColor=white" alt="Build & Run"></a>
+<br>
+<a href="#-quick-start"><img src="https://img.shields.io/badge/Quick%20Start-2E6370?style=for-the-badge&logo=rocket&logoColor=white" alt="Quick Start"></a>
+<a href="#-project-structure"><img src="https://img.shields.io/badge/Structure-2A3B55?style=for-the-badge&logo=files&logoColor=white" alt="Structure"></a>
+<a href="#-author"><img src="https://img.shields.io/badge/Author-C9343A?style=for-the-badge&logo=github&logoColor=white" alt="Author"></a>
+
+</div>
 
 ---
 
