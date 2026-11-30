@@ -17,6 +17,10 @@
 
 **5 Flights** &nbsp;•&nbsp; **560 Passengers** &nbsp;•&nbsp; **12 Modules** &nbsp;•&nbsp; **2 Windows**
 
+<br>
+
+<img src="assets/demo.gif" alt="AeroDesk demo" width="90%">
+
 </div>
 
 ---
@@ -26,6 +30,7 @@
 <div align="center">
 
 <a href="#-about"><img src="https://img.shields.io/badge/About-1565C0?style=for-the-badge&logo=readme&logoColor=white" alt="About"></a>
+<a href="#-screenshots"><img src="https://img.shields.io/badge/Screenshots-5C7A2B?style=for-the-badge&logo=googlephotos&logoColor=white" alt="Screenshots"></a>
 <a href="#-features"><img src="https://img.shields.io/badge/Features-1565C0?style=for-the-badge&logo=starship&logoColor=white" alt="Features"></a>
 <a href="#️-main-dashboard-airport-simulation"><img src="https://img.shields.io/badge/Main%20Dashboard-1565C0?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Main Dashboard"></a>
 <a href="#-animations"><img src="https://img.shields.io/badge/Animations-5C7A2B?style=for-the-badge&logo=opengl&logoColor=white" alt="Animations"></a>
@@ -55,6 +60,50 @@ It has two windows:
 | 📊 **Management Dashboard** | 12 interactive modules for flights, passengers, algorithms, hashing, queues and OOP |
 
 Every module works on the **same live data**, so a change in one place (selecting a flight, adding to the queue) shows up everywhere.
+
+---
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/main_dashboard.png" alt="Main Dashboard: Airport Scene"><br><sub><b>Main Dashboard: Airport Scene</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/home.png" alt="Management Dashboard: Home"><br><sub><b>Management Dashboard: Home</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/flight_list.png" alt="Flight List"><br><sub><b>Flight List</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/passenger_list.png" alt="Passenger List"><br><sub><b>Passenger List</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/binary_search.png" alt="Binary Search (step by step)"><br><sub><b>Binary Search (step by step)</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/bubble_sort.png" alt="Bubble Sort"><br><sub><b>Bubble Sort</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/hash_table.png" alt="Hash Table: Linear Probing"><br><sub><b>Hash Table: Linear Probing</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/waiting_queue.png" alt="Waiting Queue + Control Word"><br><sub><b>Waiting Queue + Control Word</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/oop_concepts.png" alt="OOP Concepts"><br><sub><b>OOP Concepts</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/polymorphism.png" alt="Polymorphism: calculateFuel()"><br><sub><b>Polymorphism: calculateFuel()</b></sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/passenger_search.png" alt="Passenger Search"><br><sub><b>Passenger Search</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/flight_details.png" alt="Flight Details"><br><sub><b>Flight Details</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/screenshots/abstraction.png" alt="Abstraction"><br><sub><b>Abstraction</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/stl_containers.png" alt="STL Containers"><br><sub><b>STL Containers</b></sub></td>
+</tr>
+</table>
+
+</details>
 
 ---
 
@@ -428,7 +477,10 @@ Create a new project, add the source files, and link `freeglut`, `opengl32` and 
 
 ```
 Aerodesk_Project/
-├── src/            # C++ source files
+├── src/                 # C++ source files
+├── assets/
+│   ├── demo.gif         # README demo
+│   └── screenshots/     # README screenshots
 └── README.md
 ```
 
